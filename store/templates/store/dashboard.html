@@ -42,9 +42,9 @@
             </p>
         </div>
         <div class="d-flex gap-2">
-            <a href="{% url 'marketing_report' %}" class="btn btn-outline-light btn-sm">
-                生データ一覧 (/report/) を確認
-            </a>
+            <a href="{% url 'marketing_dashboard' %}" class="btn {% if tier == 'all' %}btn-light fw-bold{% else %}btn-outline-light{% endif %} btn-sm">全商品表示</a>
+            <a href="{% url 'marketing_dashboard' %}?tier=premium" class="btn {% if tier == 'premium' %}btn-warning fw-bold{% else %}btn-outline-warning{% endif %} btn-sm">高単価商品 (15,000円以上)のみ</a>
+            <a href="{% url 'marketing_report' %}" class="btn btn-outline-light btn-sm">生データ一覧 (/report/) を確認</a>
         </div>
     </div>
 </div>
@@ -133,6 +133,7 @@
                     <th class="text-center">総レビュー数</th>
                     <th class="text-center">平均評価</th>
                     <th class="text-center">低評価（★2以下）</th>
+                    <th class="text-center">炎上リスク指数</th>
                     <th>ステータス判定</th>
                 </tr>
             </thead>
@@ -150,6 +151,7 @@
                             {{ item.low_count }} 件
                         </span>
                     </td>
+                    <td class="text-center fw-bold text-danger">{{ item.risk_score|floatformat:1 }}</td>
                     <td>
                         {% if item.low_count >= 10 %}
                             <span class="text-danger small fw-bold">最優先改善</span>
