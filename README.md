@@ -1,1 +1,1 @@
-# Django CRM Step-up Project
+# Django CRM ensyuu
